@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Generator</title>
+  <style>
+    /* ====== Professional CSS ====== */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #2c3e50;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a1a1a;
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 18px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border 0.3s;
+      box-sizing: border-box;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    form h3 {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #2c3e50;
+      border-left: 4px solid #3498db;
+      padding-left: 8px;
+    }
+
+    form button {
+      width: 100%;
+      background: #3498db;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: #2980b9;
+    }
+
+    #resumeOutput {
+      background: #fff;
+      padding: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    #resumeOutput h2 {
+      text-align: center;
+      font-size: 24px;
+      color: #1a1a1a;
+      margin-bottom: 5px;
+    }
+
+    #resumeOutput p {
+      font-size: 14px;
+      margin: 5px 0;
+      line-height: 1.6;
+    }
+
+    #resumeOutput h3 {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 5px;
+    }
+
+    #resumeOutput ul {
+      margin: 8px 0 15px 20px;
+      padding: 0;
+    }
+
+    #resumeOutput li {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Digital Resume Generator</h1>
+
+  <!-- ====== Form ====== -->
+  <form id="resumeForm">
+    <input type="text" id="name" placeholder="Full Name" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <input type="text" id="dob" placeholder="Date of Birth"><br>
+    <input type="number" id="age" placeholder="Age"><br>
+    <input type="text" id="place" placeholder="Place"><br>
+    <input type="text" id="marital" placeholder="Marital Status"><br>
+    <textarea id="languages" placeholder="Languages Known (comma separated)"></textarea><br>
+    <textarea id="certifications" placeholder="Certifications"></textarea><br>
+
+    <textarea id="summary" placeholder="About Me"></textarea><br>
+    
+    <h3>Education</h3>
+    <textarea id="education" placeholder="Degree, College, Year"></textarea><br>
+    
+    <h3>Experience</h3>
+    <textarea id="experience" placeholder="Job Title, Company, Years"></textarea><br>
+    
+    <h3>Projects</h3>
+    <textarea id="projects" placeholder="Project Name - Description"></textarea><br>
+    
+    <h3>Skills</h3>
+    <textarea id="skills" placeholder="Skills (comma separated)"></textarea><br>
+    
+    <button type="submit">Generate Resume</button>
+  </form>
+
+  <!-- ====== Resume Output ====== -->
+  <div id="resumeOutput"></div>
+
+  <script>
+    // ====== JavaScript ======
+    document.getElementById("resumeForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page refresh
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("phone").value;
+      let dob = document.getElementById("dob").value;
+      let age = document.getElementById("age").value;
+      let place = document.getElementById("place").value;
+      let marital = document.getElementById("marital").value;
+      let languages = document.getElementById("languages").value.split(",");
+      let certifications = document.getElementById("certifications").value;
+      let summary = document.getElementById("summary").value;
+      let education = document.getElementById("education").value;
+      let experience = document.getElementById("experience").value;
+      let projects = document.getElementById("projects").value;
+      let skills = document.getElementById("skills").value.split(",");
+
+      let resumeHTML = `
+        <h2>${name}</h2>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>Phone:</b> ${phone}</p>
+        <p><b>Date of Birth:</b> ${dob}</p>
+        <p><b>Age:</b> ${age}</p>
+        <p><b>Place:</b> ${place}</p>
+        <p><b>Marital Status:</b> ${marital}</p>
+
+        <h3>Languages Known</h3>
+        <ul>${languages.map(lang => `<li>${lang.trim()}</li>`).join("")}</ul>
+
+        <h3>Certifications</h3>
+        <p>${certifications}</p>
+
+        <h3>About Me</h3>
+        <p>${summary}</p>
+
+        <h3>Education</h3>
+        <p>${education}</p>
+
+        <h3>Experience</h3>
+        <p>${experience}</p>
+
+        <h3>Projects</h3>
+        <p>${projects}</p>
+
+        <h3>Skills</h3>
+        <ul>${skills.map(skill => `<li>${skill.trim()}</li>`).join("")}</ul>
+      `;
+
+      document.getElementById("resumeOutput").innerHTML = resumeHTML;
+    });
+  </script>
+</body>
+</html>
+
+
